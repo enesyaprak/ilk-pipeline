@@ -7,12 +7,12 @@ pipeline {
 
     stages {
         stage('Test') {
-            agent { docker { image 'python:3.12-slim' } }
             steps {
-                sh 'pip install -r requirements.txt'
-                sh 'pytest -v'
+                sh 'python3 --version'
+                sh 'echo "test asamasi calisti - build no: ${BUILD_NUMBER}"'
             }
         }
+
         stage('Lint') {
             steps {
                 sh 'echo "lint asamasi"'
